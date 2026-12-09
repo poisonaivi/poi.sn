@@ -100,7 +100,7 @@ function nextTitle(title) {
     let currentTitle = document.getElementById("funTitle");
     let caret = document.getElementById("funTitleCaret");
     if (document.hasFocus()) {
-        caret.style = "none";
+        caret.style.animation = "none";
         currentTitle.innerHTML = currentTitle.innerHTML.substring(0, currentTitle.innerHTML.length - 1);
         setTimeout(() => {
             let deleteInterval = setInterval(() => {

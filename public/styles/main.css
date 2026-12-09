@@ -19,10 +19,11 @@
     ascent-override: 135%;
 }
 @font-face {
-    font-family: "Ubuntu Mono";
-    src: url('/assets/fonts/UbuntuMono-Regular.ttf') format("truetype");
-    ascent-override: 95%;
-    descent-override: 30%;
+    font-family: "JetBrains Mono";
+    src: url(/assets/fonts/JetBrainsMono-Regular.woff2) format("woff2");
+    size-adjust: 83%;
+    ascent-override: 110%;
+    descent-override: 45%;
 }
 :root {
     --text: #ddd;
@@ -71,9 +72,9 @@
     --crt-filter: var(--d-crt-filter);
     --d-flicker-anim: 0.7s linear infinite flicker;
     --flicker-anim: var(--d-flicker-anim);
-    --d-font-family: "Monopix", "Ubuntu Mono", monospace;
+    --d-font-family: "Monopix", "JetBrains Mono", monospace;
     --font-family: var(--d-font-family);
-    --d-font-family-s: "Monopix XS", "Ubuntu Mono", monospace;
+    --d-font-family-s: "Monopix XS", "JetBrains Mono", monospace;
     --font-family-s: var(--d-font-family-s);
     --cursor-pointer: url("/assets/ui/cursor-pointer.png") 10 5, pointer;
     --cursor-default: url("/assets/ui/cursor-default.png") 5 5, auto;
@@ -323,7 +324,7 @@ iframe {
 }
 code, textarea, .key {
     font-size: 0.8em;
-    font-family: "Ubuntu Mono", monospace;
+    font-family: "JetBrains Mono", monospace;
     text-shadow: none;
     color: var(--text);
     background-color: var(--section-b);
@@ -377,7 +378,7 @@ marquee {
     max-width: 300px;
 }
 .num {
-    font-family: "Segris 16", "Ubuntu Mono", monospace;
+    font-family: "Segris 16", "JetBrains Mono", monospace;
     white-space-collapse: preserve;
     &.pad {
         opacity: 0.1;

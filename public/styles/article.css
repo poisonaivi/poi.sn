@@ -3,8 +3,9 @@
     src: url(/assets/fonts/monopix.otf) format("opentype");
 }
 @font-face {
-    font-family: "Ubuntu Mono";
-    src: url(/assets/fonts/UbuntuMono-Regular.ttf) format("truetype");
+    font-family: "JetBrains Mono";
+    src: url(/assets/fonts/JetBrainsMono-Regular.woff2) format("woff2");
+    size-adjust: 83%;
 }
 @font-face {
     font-family: "Monopix XS";
@@ -100,7 +101,7 @@ article figure img {
     }
 }
 code {
-    font-family: "Ubuntu Mono";
+    font-family: "JetBrains Mono";
     color: var(--text-a);
     border: solid 1px var(--text-c);
     padding: 1px 5px;
