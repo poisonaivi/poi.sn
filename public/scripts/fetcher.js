@@ -64,7 +64,7 @@ async function updateDiscord() {
     }
     setTimeout("updateDiscord()", 10000);
 }
-async function updateLastfm() {
+async function updateLastPlayed() {
     const titleLabel = document.getElementById("titleLabel");
     const artistLabel = document.getElementById("artistLabel");
     const albumImage = document.getElementById("albumImage");
@@ -88,8 +88,8 @@ async function updateLastfm() {
         const timestamp = resJSON.timestamp;
         var title = resJSON.title;
         var artist = resJSON.artist;
-        const image = resJSON.image;
-        const url = resJSON.url;
+        // const image = resJSON.image;
+        // const url = resJSON.url;
         
         if (title != titleLabel.innerText.replace(/(\r\n|\n|\r)/gm, "")) {
             // 14 char for h3
@@ -107,13 +107,13 @@ async function updateLastfm() {
             artistLabel.innerHTML = artist;
         }
         // hash for no-album-art image
-        if (image.includes("2a96cbd8b46e442fc41c2b86b821562f")) {
-            albumImage.hidden = true;
-        } else {
-            albumImage.src = image;
-            albumImage.hidden = false;
-        }
-        linkLabel.href = url;
+        // if (image.includes("2a96cbd8b46e442fc41c2b86b821562f")) {
+        //     albumImage.hidden = true;
+        // } else {
+        //     albumImage.src = image;
+        //     albumImage.hidden = false;
+        // }
+        // linkLabel.href = url;
         if (timestamp == "now") {
             playingLabel.innerHTML = "PLAYING NOW";
             playingLabel.className = "important";
@@ -148,7 +148,7 @@ async function updateLastfm() {
     } catch (error) {
         console.error(error);
     }
-    setTimeout("updateLastfm()", 10000);
+    setTimeout("updateLastPlayed()", 10000);
 }
 async function updateCommitInfo() {
     try {

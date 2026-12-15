@@ -5,25 +5,33 @@ export default {
         if (path[0] == "api") {
             try {
                 if (path[1] == "music") {
-                    const res = await fetch("https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=psnaivi&api_key=c1797de6bf0b7e401b623118120cd9e1&format=json&limit=1");
-                    // const res = await fetch("https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=psnaivi&api_key=e7e7db3733ebd1413a1466b1ab6117de&format=json&limit=1");
-                    if (!res.ok) {
-                        throw new Error("Bad response from Last.fm.");
+                    let attempts = 1;
+                    const res = await fetch("https://api.listenbrainz.org/1/user/poisonaivi/listens?count=1");
+                    if (!res.ok)
+                        throw new Error("Bad response from ListenBrainz.");
+                    let resText = await res.text();
+                    if (resText.charAt(0) == "<") {
+                        await new Promise(res => setTimeout(res, 1000));
+                        attempts = 2;
+                        const res = await fetch("https://api.listenbrainz.org/1/user/poisonaivi/listens?count=1");
+                        if (!res.ok)
+                            throw new Error("Bad response from ListenBrainz.");
+                        resText = await res.text();
+                        if (resText.charAt(0) == "<")
+                            throw new Error("Failed to verify browser.");
                     }
-                    const resJSON = await res.json();
-                    const latest = resJSON.recenttracks.track[0];
-                    try {
-                        var playing = latest.date.uts;
-                    } catch (error) {
-                        var playing = "now";
-                    }
+                    const resJSON = JSON.parse(resText);
+                    let listen = resJSON.payload.listens[0];
+                    console.log(listen.track_metadata);
                     return new Response(JSON.stringify({
-                        timestamp: playing,
-                        title: latest.name, 
-                        artist: latest.artist["#text"], 
-                        album: latest.album["#text"],
-                        image: latest.image[3]["#text"],
-                        url: latest.url
+                        timestamp: listen.listened_at,
+                        id: listen.recording_msid,
+                        title: listen.track_metadata.track_name, 
+                        artist: listen.track_metadata.artist_name, 
+                        album: listen.track_metadata.release_name,
+                        attempt: attempts
+                        // image: latest.image[3]["#text"],
+                        // url: latest.url
                     }), {
                         headers: {
                             "content-type": "application/json",
