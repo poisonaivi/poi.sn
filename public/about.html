@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=0.38">
     <title>about - poi.sn</title>
     <script src="scripts/loader.js"></script>
+    <script src="scripts/fetcher.js"></script>
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/widgets.css">
     <link rel="icon" href="assets/branding/favicon.png">
@@ -45,7 +46,14 @@
                     </section>
                 </td>
                 <td class="secondaryColumn">
-                    <section class="important">
+                    <section id="discordSection">
+                        <div class="title-bar">
+                            <small class="bright text"><img id="presenceIcon" class="icon inline-left" src="assets/branding/discord.png"><span id="presenceLabel">STATUS</span></small>
+                        </div>
+                        <p><span id="statusLabel"><small><span class="danger"><img class="icon inline-left" src="assets/icons/loading.gif">loading presence</span></small></span></p>
+                        <script>updateDiscord();</script>
+                    </section>
+                    <section>
                         <div class="title-bar">
                             <small class="bright text"><img class="icon inline-left" src="assets/icons/info.png">QUICK FACTS</small>
                         </div>

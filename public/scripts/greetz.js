@@ -71,7 +71,6 @@ function updateFunTitle() {
         "you can make a website too",
         "don't be a gatekeeper",
         "don't be a second-hand thinker",
-        "slop is not welcome here",
         "go and make something cool",
         "go and do something fun",
         "how are you doing?",
