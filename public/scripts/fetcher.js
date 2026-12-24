@@ -24,18 +24,6 @@ async function updateDiscord() {
             presenceIcon.className = "icon inline-left success";
             presenceIcon.src = "assets/icons/status-online.png";
             discordSection.className = "success";
-        // } else if (status == "idle") {
-        //     presenceLabel.innerHTML = "IDLE";
-        //     presenceLabel.className = "warning";
-        //     presenceIcon.className = "icon inline-left warning";
-        //     presenceIcon.src = "assets/icons/status-idle.png";
-        //     discordSection.className = "warning";
-        // } else if (status == "dnd") {
-        //     presenceLabel.innerHTML = "DO NOT DISTURB";
-        //     presenceLabel.className = "danger";
-        //     presenceIcon.className = "icon inline-left danger";
-        //     presenceIcon.src = "assets/icons/status-dnd.png";
-        //     discordSection.className = "danger";
         } else if (status == "offline" || status == "dnd") {
             presenceLabel.innerHTML = "OFFLINE";
             presenceLabel.className = "danger";
@@ -43,21 +31,16 @@ async function updateDiscord() {
             presenceIcon.src = "assets/icons/status-offline.png";
             discordSection.className = "danger";
         }
-        let statusLabelText = statusText;
-        if (statusLabelText != "" && activities.length > 0) {
-            statusLabelText += "<hr>";
-        }
+        let statusLabelText = statusText + "<hr>";
         for (let i = 0; i < activities.length; i++) {
-            if (activities[i] == "music") {
-                statusLabelText += "<small>listening to music</small><br>";
-            } else {
-                statusLabelText += "<small>in " + activities[i].replace("<", "&lt;").replace(">", "&gt;") + "</small><br>";
+            if (activities[i] != "music") {
+                statusLabelText += "<small>in " + activities[i].replace("<", "&lt;").replace(">", "&gt;") + ".</small><br>";
             }
         }
         if (statusLabelText != "" && status != "offline" && status != "dnd") {
             statusLabel.innerHTML = statusLabelText;
         } else {
-            statusLabel.innerHTML = "<small>the keeper is silent now</small>";
+            statusLabel.innerHTML = "";
         }
     } catch (error) {
         console.error(error);
@@ -67,83 +50,44 @@ async function updateDiscord() {
 async function updateLastPlayed() {
     const titleLabel = document.getElementById("titleLabel");
     const artistLabel = document.getElementById("artistLabel");
-    const albumImage = document.getElementById("albumImage");
-    const musicSection = document.getElementById("musicSection");
-    const linkLabel = document.getElementById("linkLabel");
     const playingLabel = document.getElementById("playingLabel");
-    const musicIcon = document.getElementById("musicIcon");
+    const playTimeLabel = document.getElementById("playTimeLabel");
     try {
         const res = await fetch("https://poi.sn/api/music");
         if (!res.ok) {
-            titleLabel.innerHTML = "";
-            artistLabel.innerHTML = "<span class='danger'><img class='icon inline-left' src='/assets/icons/error.png'>api error</span>";
-            albumImage.hidden = true;
-            musicSection.className = "danger";
-            linkLabel.removeAttribute("href");
-            playingLabel.innerHTML = "LAST PLAYED";
-            musicIcon.style.animation = "none";
+            titleLabel.innerHTML = "<span class='danger'>api error</span>";
+            artistLabel.innerHTML = "<span class='danger'>api error</span>";
             throw new Error("Failed to fetch.");
         }
         const resJSON = await res.json();
+        titleLabel.innerHTML = resJSON.title;
+        artistLabel.innerHTML = resJSON.artist;
         const timestamp = resJSON.timestamp;
-        var title = resJSON.title;
-        var artist = resJSON.artist;
-        // const image = resJSON.image;
-        // const url = resJSON.url;
-        
-        if (title != titleLabel.innerText.replace(/(\r\n|\n|\r)/gm, "")) {
-            // 14 char for h3
-            // 29 char for p
-            // 37 char for small
-            if (title.length > 29) {
-                title = "<marquee scrollamount='6' style='mask-image: linear-gradient(90deg, #0000, #fff 10%, #fff 90%, #0000);'>" + title + "</marquee>";
-            }
-            titleLabel.innerHTML = title;
-        }
-        if (artist != artistLabel.innerText.replace(/(\r\n|\n|\r)/gm, "")) {
-            if (artist.length > 37) {
-                artist = "<marquee scrollamount='5' style='mask-image: linear-gradient(90deg, #0000, #fff 10%, #fff 90%, #0000);'>" + artist + "</marquee>";
-            }
-            artistLabel.innerHTML = artist;
-        }
-        // hash for no-album-art image
-        // if (image.includes("2a96cbd8b46e442fc41c2b86b821562f")) {
-        //     albumImage.hidden = true;
-        // } else {
-        //     albumImage.src = image;
-        //     albumImage.hidden = false;
-        // }
-        // linkLabel.href = url;
         if (timestamp == "now") {
-            playingLabel.innerHTML = "PLAYING NOW";
-            playingLabel.className = "important";
-            musicIcon.style.animation = "bounce 1s steps(1) infinite";
-            musicSection.className = "important";
+            playingLabel.innerHTML = "listening to";
         } else {
+            playingLabel.innerHTML = "listened to";
             const timeSince = Math.floor(new Date().getTime() / 1000) - parseInt(timestamp);
             if (timeSince <= 3600) {
                 var timeFormatted = Math.floor(timeSince / 60);
                 if (timeFormatted == 1)
-                    timeFormatted = "A MINUTE AGO";
+                    timeFormatted = "a minute ago";
                 else
-                    timeFormatted += " MINUTES AGO";
+                    timeFormatted += " minutes ago";
             } else if (timeSince <= 86400) {
                 var timeFormatted = Math.floor(timeSince / 3600);
                 if (timeFormatted == 1)
-                    timeFormatted = "AN HOUR AGO";
+                    timeFormatted = "an hour ago";
                 else
-                    timeFormatted += " HOURS AGO";
+                    timeFormatted += " hours ago";
             } else {
                 var timeFormatted = Math.floor(timeSince / 86400);
                 if (timeFormatted == 1)
-                    timeFormatted = "A DAY AGO";
+                    timeFormatted = "a day ago";
                 else
-                    timeFormatted += " DAYS AGO";
+                    timeFormatted += " days ago";
             }
-            playingLabel.innerHTML = "PLAYED " + timeFormatted;
-            playingLabel.className = "text";
-            musicIcon.style.animation = "none";
-            musicSection.removeAttribute("class");
+            playTimeLabel.innerHTML = timeFormatted;
         }
     } catch (error) {
         console.error(error);

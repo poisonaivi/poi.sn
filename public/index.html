@@ -8,7 +8,6 @@
     <script src="scripts/greetz.js"></script>
     <script src="scripts/hits.js"></script>
     <script src="scripts/fetcher.js"></script>
-    <script src="scripts/clock.js"></script>
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/widgets.css">
     <link rel="icon" href="assets/branding/favicon.png">
@@ -47,6 +46,8 @@
                             <small class="bright text"><img id="presenceIcon" class="icon inline-left" src="assets/branding/discord.png"><span id="presenceLabel">STATUS</span></small>
                         </div>
                         <p><span id="statusLabel"><small><span class="danger"><img class="icon inline-left" src="assets/icons/loading.gif">loading presence</span></small></span></p>
+                        <p><small><span id="playingLabel">listened to</span> <span id="titleLabel">a song</span> by <span id="artistLabel">someone</span> <span id="playTimeLabel">some time ago</span>. <a href="https://www.last.fm/user/psnaivi" target="_blank">see history</a></small></p>
+                        <script>updateLastPlayed();</script>
                         <script>updateDiscord();</script>
                     </section>
                     <section>
@@ -60,68 +61,32 @@
                         <hr>
                         <a href="blog/living-to-die.html"><p><small>October 6, 2026</small><br><img class="icon inline-left" src="assets/icons/sun.png">Living to Die<br><small>A Review of Kazuo Ishiguro's 2005 Novel, <i>Never Let Me Go</i></small></p></a>
                         <hr>
-                        <a href="blog/need-to-know.html"><p><small>September 21, 2026</small><br><img class="icon inline-left" src="assets/icons/sun.png">The Need to Know<br><small>An Analysis of E.M. Forster's 1909 Short Story, "The Machine Stops"</small></p></a>
-                    </section>
-                    <section id="musicSection" style="aspect-ratio: 1.8;">
-                        <div class="title-bar">
-                            <small class="bright text"><img id="musicIcon" class="icon inline-left" src="assets/icons/music.png"><span class="text" id="playingLabel">LAST PLAYED</span></small>
-                        </div>
-                        <img id="albumImage" class="tinted thumbnailImage" style="object-fit: cover; object-position: 50% 30%; mask-image: linear-gradient(#dddd, #3333 70%, #0000);" src="" hidden>
-                        <p><small class="warning">Last.fm wants you to pay for your own data.</small></p>
-                        <div class="thumbnailText">
-                            <a id="linkLabel" target="_blank" class="">
-                                <p id="titleLabel" style="white-space: nowrap; overflow: visible;"></p>
-                            </a>
-                            <p><small id="artistLabel" style="white-space: nowrap; overflow: visible;"><span class="danger"><img class="icon inline-left" src="assets/icons/loading.gif">loading song</span></small></p>
-                        </div>
-                        <script>updateLastPlayed();</script>
+                        <a href="/blog/need-to-know.html"><p><small>September 21, 2026</small><br><img class="icon inline-left" src="/assets/icons/sun.png">The Need to Know<br><small>An Analysis of E.M. Forster's 1909 Short Story, "The Machine Stops"</small></p></a>
                     </section>
                 </td>
                 <td class="primaryColumn" style="height: inherit;">
-                    <section style="overflow: hidden; box-sizing: border-box; min-height: 630px; height: calc(100% + var(--border-width)); transform: translateY(calc(0px - (var(--border-spacing) + var(--border-width)))); border-top-left-radius: 0; border-top-right-radius: 0; border-top-style: dashed;">
+                    <section style="overflow: hidden; box-sizing: border-box; min-height: 550px; height: calc(100% + var(--border-width)); transform: translateY(calc(0px - (var(--border-spacing) + var(--border-width)))); border-top-left-radius: 0; border-top-right-radius: 0; border-top-style: dashed;">
                         <img src="assets/images/streetlamp.png" style="position: absolute; bottom: -24px; left: 0; width: 100%; z-index: 0; opacity: 0.7;" draggable="false">
                         <div style="position: relative; z-index: 1;">
                             <h3 style="white-space: nowrap; width: 660px; height: 1.3em;"><span id="funTitle">somewhere in cyberspace</span><span id="funTitleCaret" style="margin-left: -0.125em; animation: blink 1s steps(1) infinite;">|</span></h3>
                             <p><span id="greeting"><span class="h2" style="float: left; margin: -9px 4px -20px 0;">h</span>i</span>, i'm <a href="about.html">poisonaivi</a> <small>she/it</small>, a self-taught <span class="important">web dev</span> & <a href="gallery.html">furry artist</a>. i pride myself in creating things with my own two paws, and i despise commercial social media platforms, so i built this website to share my work with the world on my <span class="important">own terms</span>.</p>
                             <br>
                             <p>i also use this website to talk <a href="about.html">about myself</a> and the things i'm interested or involved in unprofessionally. the content here is mostly <span class="important">safe for work</span> but is <span class="important">not made for kids</span>.</p>
-                            <hr>
-                            <div style="font-size: 0; text-align: center;">
-                                <p><small><img class="icon inline-left" src="assets/icons/heart.png">web friends & other cool websites<img class="icon inline-right" src="assets/icons/heart.png"></small></p>
-                                <a href="https://poi.sn/" target="_blank"><img class="badge w88 h31" src="assets/badges/88x31.gif"></a>
-                                <a href="https://queercoded.dev/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/queer-coded.gif"></a>
-                                <a href="https://lambdalemon.gay/" target="_blank"><img class="badge tinted w88 h31" src="https://lambdalemon.gay/geocities-new.gif"></a>
-                                <a href="https://okayso.garden/" target="_blank"><img class="badge tinted w88 h31" src="https://okayso.garden/assets/okayso.gif"></a>
-                                <a href="https://ariajb.net/" target="_blank"><img class="badge tinted w88 h31" src="https://ariajb.net/assets/buttons/ariajb.png"></a>
-                                <a href="https://westofjune.com/" target="_blank"><img class="badge tinted w88 h31" src="https://westofjune.com/images/June88-31.png"></a>
-                                <a href="https://popop614.neocities.org/" target="_blank"><img class="badge tinted w88 h31" src="https://popop614.neocities.org/8831.png"></a>
-                                <!-- <img class="badge tinted w88 h31" src="assets/badges/floppy-copy.png"> -->
-                                <!-- <img class="badge tinted w88 h31" src="assets/badges/css-difficult.png"> -->
-                                <!-- <img class="badge w88 h31" src="assets/badges/queer-pride.png"> -->
-                                <!-- <img class="badge tinted w88 h31" src="assets/badges/queercoded.png"> -->
-                                <!-- <img class="badge tinted w88 h31" src="assets/badges/trans-rights-now.png"> -->
-                                <a href="https://eyeorb.net/" target="_blank"><img class="badge tinted w88 h31" src="https://eyeorb.net/site_button.gif"></a>
-                                <!-- <a href="https://whirlwindnoa.moe/" target="_blank"><img class="badge tinted w88 h31" src="https://whirlwindnoa.moe/img/noa.gif"></a> -->
-                                <a href="https://rice.place/" target="_blank"><img class="badge tinted w88 h31" src="https://rice.place/button/riceus.gif"></a>
-                                <a href="https://dimden.dev/" target="_blank"><img class="badge tinted w88 h31" src="https://dimden.dev/services/images/88x31.gif"></a>
-                                <a href="https://nekoweb.org/" target="_blank"><img class="badge tinted w88 h31" src="https://nekoweb.org/assets/buttons/button3.gif"></a>
-                                <a href="https://neocities.org/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/web-design-passion.gif"></a>
-                                <a href="https://eightyeightthirty.one/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/eightyeightthirty-one.png"></a>
-                                <a href="https://melankorin.net/" target="_blank"><img class="badge tinted w88 h31" src="https://melankorin.net/assets/img/buttons/button-1.gif"></a>
-                                <a href="https://lyra.horse/" target="_blank"><img class="badge tinted w88 h31" src="https://lyra.horse/badges/lyra.horse.png"></a>
-                                <a href="https://toasty.place/" target="_blank"><img class="badge tinted w88 h31" src="https://toasty.place/images/buttons/sitebutton.gif"></a>
-                                <a href="https://darkosparko.nekoweb.org/" target="_blank"><img class="badge tinted w88 h31" src="https://darkosparko.nekoweb.org/rocket-button.gif"></a>
-                                <a href="https://duducat.moe/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/duducat.gif"></a>
-                                <a href="https://jbc.lol" target="_blank"><img class="badge tinted w88 h31" src="https://jbc.lol/imgs/buttons/jbtn.gif"></a>
-                                <a href="https://javascript.aivi.party/" target="_blank"><img class="badge tinted w88 h31" src="https://javascript.aivi.party/enable-javascript.png"></a>
-                                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/CC-BY-NC-ND-88x31.png"></a>
-                            </div>
-                            <hr>
+                            <br>
                             <p>everything is inspired, at least in part, by other people's creations. i encourage you to <a href="https://github.com/poisonaivi/poi.sn" target="_blank">view and adapt my code</a> or otherwise take <span class="important">inspiration</span> from this site. you can also use whatever you'd like from my <a href="assets/index.html">asset library</a>.</p>
                             <br>
-                        <p>even though this site is <span class="important">2</span> years, <span class="important">5</span> domains, <span class="important">6</span> redesigns, and probably over a thousand commits old, it still is, and will always be, a work in progress. press <span class="key">Ctrl</span><span class="key">Shift</span><span class="key">R</span> to fetch new files.</p>
+                            <p>even though this site is <span class="important">2</span> years, <span class="important">5</span> domains, <span class="important">6</span> redesigns, and probably over a thousand commits old, it still is, and will always be, a work in progress. press <span class="key">Ctrl</span><span class="key">Shift</span><span class="key">R</span> to fetch new files.</p>
                             <br>
                             <p><span id="hitcount" class="success num"><span class="danger">--------</span></span> humans, robots, and other beings have passed through here.</p>
+                            <br>
+                            <br>
+                            <table style="text-align: center; width: 100%; margin: 0 auto -20px auto;">
+                                <td style="width: 25%"><a href="mailto:poison@aivi.party"><img class="icon" src="assets/icons/mail.png"><br>e-mail</a>&nbsp;<small><img class="icon inline-left" src="assets/icons/key.png"><a href="poison-aivi-party-904DFA58.txt" target="_blank">PGP</a></small></td>
+                                <td style="width: 15%"><a href="https://bsky.app/profile/poi.sn" target="_blank"><img class="icon" src="assets/branding/bluesky.png"><br>Bluesky</a></td>
+                                <td style="width: 15%"><a href="https://ko-fi.com/poisonaivi" target="_blank"><img class="icon" src="assets/branding/kofi.png"><br>Ko-fi</a></td>
+                                <td style="width: 15%"><a href="https://github.com/poisonaivi" target="_blank"><img class="icon" src="assets/branding/github.png"><br>GitHub</a></td>
+                                <td style="width: 30%"><a href="guestbook.html"><img class="icon" src="assets/icons/book.png"><br><img class="icon inline-left" src="assets/icons/arrow-f.png" style="animation: shake 1s steps(1) infinite;">guestbook<img class="icon inline-right" src="assets/icons/arrow-b.png" style="animation: shake 1s steps(1) infinite; animation-delay: 500ms;"></a></td>
+                            </table>
                         </div>
                         <script>updateCommitInfo();</script>
                         <script>updateGreeting();</script>
@@ -131,65 +96,46 @@
                 </td>
             </tr>
         </table>
-        <table>
-            <tr style="height: 1px;">
-                <td class="secondaryColumn">
-                    <section>
-                        <div class="title-bar">
-                            <p style="float: right;"><small class="text"><a href="https://time.aivi.party/?tz=America/New_York+etc/UTC" target="_blank">EST (UTC-5)<img class="icon" src="assets/icons/arrow-r.png"></a></small></p>
-                            <small class="bright text"><img class="icon inline-left" src="assets/icons/clock.png">LOCAL TIME</small>
-                        </div>
-                        <p style="margin-bottom: -3px; white-space: nowrap;"><span id="localTime" class="success num"><span class="danger">--:--:--</span></span><small><img class="icon inline-right" src="assets/icons/chip.png"><span id="unixTime" class="num"><span class="danger">----------</span></span> @<span id="beatTime" class="num"><span class="danger">---.--</span></span>.beat</small></p>
-                        <script>updateClockTime();</script>
-                        <script>updateBeatTime();</script>
-                    </section>
-                </td>
-                <td class="primaryColumn" style="height: inherit;">
-                    <section style="box-sizing: border-box; min-height: 70px; height: calc(100% - var(--border-spacing))">
-                        <small style="position: absolute; top: 6px; left: 6px; scale: 0.5;"><img class="icon" src="assets/icons/math-times.png"></small>
-                        <small style="position: absolute; top: 6px; right: 6px; scale: 0.5;"><img class="icon" src="assets/icons/math-times.png"></small>
-                        <small style="position: absolute; bottom: 4px; left: 6px; scale: 0.5;"><img class="icon" src="assets/icons/math-times.png"></small>
-                        <small style="position: absolute; bottom: 4px; right: 6px; scale: 0.5;"><img class="icon" src="assets/icons/math-plus.png"></small>
-                        <table style="width: 100%; text-align: center;">
-                            <td style="width: 25%"><a href="mailto:poison@aivi.party"><img class="icon" src="assets/icons/mail.png"><br>e-mail</a>&nbsp;<small><img class="icon inline-left" src="assets/icons/key.png"><a href="poison-aivi-party-904DFA58.txt" target="_blank">PGP</a></small></td>
-                            <td style="width: 15%"><a href="https://bsky.app/profile/poi.sn" target="_blank"><img class="icon" src="assets/branding/bluesky.png"><br>Bluesky</a></td>
-                            <td style="width: 18%"><a href="https://ko-fi.com/poisonaivi" target="_blank"><img class="icon" src="assets/branding/kofi.png"><br>Ko-fi</a></td>
-                            <td style="width: 15%"><a href="https://github.com/poisonaivi" target="_blank"><img class="icon" src="assets/branding/github.png"><br>GitHub</a></td>
-                            <td style="width: 27%"><a href="guestbook.html"><img class="icon" src="assets/icons/book.png"><br><img class="icon inline-left" src="assets/icons/arrow-f.png" style="animation: shake 1s steps(1) infinite;">guestbook<img class="icon inline-right" src="assets/icons/arrow-b.png" style="animation: shake 1s steps(1) infinite; animation-delay: 500ms;"></a></td>
-                        </table>
-                    </section>
-                </td>
-            </tr>
-        </table>
+        <section style="padding: 0;">
+            <div style="width: 100%; text-align: center; position: absolute; top: 18px;"><small><span class="danger"><img class="icon inline-left" src="assets/icons/loading.gif">loading clock</span></small></div>
+            <iframe style="position: relative;" src="https://time.aivi.party/embed?tz=America%2FNew_York%3Alocal%20time%2BSpecial%2FDevice%3Ayour%20time" width="100%" height="60px" scrolling="no"></iframe>
+        </section>
         <table>
             <tr>
                 <td class="primaryColumn">
-                    <section class="webring" style="background-image: linear-gradient(45deg, #500, #500, #440, #050, #044, #005, #404, #404);">
-                        <small style="float: left;"><a href="https://webring.queercoded.dev/prev?source=aivi.party"><img class="icon inline-left" src="assets/icons/rewind.png">prev</a></small>
-                        <small style="float: right;"><a href="https://webring.queercoded.dev/next?source=aivi.party">next<img class="icon inline-right" src="assets/icons/fast-forward.png"></a></small>
-                        <a href="https://webring.queercoded.dev/" target="_blank">queer coded webring</a>
-                    </section>
-                    <section class="webring">
-                        <small style="float: left;"><a href="https://hotlinewebring.club/aivi/previous"><img class="icon inline-left" src="assets/icons/rewind.png">prev</a></small>
-                        <small style="float: right;"><a href="https://hotlinewebring.club/aivi/next">next<img class="icon inline-right" src="assets/icons/fast-forward.png"></a></small>
-                        <a href="https://hotlinewebring.club/" target="_blank">hotline webring</a>
-                    </section>
-                    <section class="webring">
-                        <small style="float: left;"><a style="float: left;" href="https://webring.dinhe.net/prev/aivi.party"><img class="icon inline-left" src="assets/icons/rewind.png">prev</a></small>
-                        <small style="float: right;"><a style="float: right;" href="https://webring.dinhe.net/next/aivi.party">next<img class="icon inline-right" src="assets/icons/fast-forward.png"></a></small>
-                        <a href="https://webring.dinhe.net/" target="_blank">retronaut webring</a>
-                    </section>
-                    <section class="webring">
-                        <small style="float: left;"><a style="float: left;" href="https://webring.bucketfish.me/redirect.html?to=prev&name=aivi"><img class="icon inline-left" src="assets/icons/rewind.png">prev</a></small>
-                        <small style="float: right;"><a style="float: right;" href="https://webring.bucketfish.me/redirect.html?to=next&name=aivi">next<img class="icon inline-right" src="assets/icons/fast-forward.png"></a></small>
-                        <a href="https://webring.bucketfish.me/index.html" target="_blank">bucket webring</a>
-                        <small><a href="https://webring.bucketfish.me/redirect.html?to=random&name=aivi" target="_blank">(rand)</a></small>
-                    </section>
-                    <section class="webring">
-                        <small style="float: left;"><a style="float: left;" href="https://baccyflap.com/noai/?prv&s=aiv"><img class="icon inline-left" src="assets/icons/rewind.png">prev</a></small>
-                        <small style="float: right;"><a style="float: right;" href="https://baccyflap.com/noai/?nxt&s=aiv">next<img class="icon inline-right" src="assets/icons/fast-forward.png"></a></small>
-                        <a href="https://baccyflap.com/noai" target="_blank">no ai webring</a>
-                        <small><a href="https://baccyflap.com/noai/?rnd" target="_blank">(rand)</a></small>
+                    <section>
+                        <div class="title-bar">
+                            <small class="bright text"><img class="icon inline-left" src="assets/icons/heart.png">WEB FRIENDS AND COOL SITES</small>
+                        </div>
+                        <div style="font-size: 0; text-align: center;">
+                            <a href="https://poi.sn/" target="_blank"><img class="badge w88 h31" src="assets/badges/88x31.gif"></a>
+                            <a href="https://queercoded.dev/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/queer-coded.gif"></a>
+                            <a href="https://lambdalemon.gay/" target="_blank"><img class="badge tinted w88 h31" src="https://lambdalemon.gay/geocities-new.gif"></a>
+                            <a href="https://okayso.garden/" target="_blank"><img class="badge tinted w88 h31" src="https://okayso.garden/assets/okayso.gif"></a>
+                            <a href="https://ariajb.net/" target="_blank"><img class="badge tinted w88 h31" src="https://ariajb.net/assets/buttons/ariajb.png"></a>
+                            <a href="https://westofjune.com/" target="_blank"><img class="badge tinted w88 h31" src="https://westofjune.com/images/June88-31.png"></a>
+                            <a href="https://popop614.neocities.org/" target="_blank"><img class="badge tinted w88 h31" src="https://popop614.neocities.org/8831.png"></a>
+                            <a href="https://eyeorb.net/" target="_blank"><img class="badge tinted w88 h31" src="https://eyeorb.net/site_button.gif"></a>
+                            <!-- <a href="https://whirlwindnoa.moe/" target="_blank"><img class="badge tinted w88 h31" src="https://whirlwindnoa.moe/img/noa.gif"></a> -->
+                            <a href="https://rice.place/" target="_blank"><img class="badge tinted w88 h31" src="https://rice.place/button/riceus.gif"></a>
+                            <a href="https://dimden.dev/" target="_blank"><img class="badge tinted w88 h31" src="https://dimden.dev/services/images/88x31.gif"></a>
+                            <a href="https://nekoweb.org/" target="_blank"><img class="badge tinted w88 h31" src="https://nekoweb.org/assets/buttons/button3.gif"></a>
+                            <a href="https://neocities.org/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/web-design-passion.gif"></a>
+                            <a href="https://eightyeightthirty.one/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/eightyeightthirty-one.png"></a>
+                            <a href="https://melankorin.net/" target="_blank"><img class="badge tinted w88 h31" src="https://melankorin.net/assets/img/buttons/button-1.gif"></a>
+                            <a href="https://lyra.horse/" target="_blank"><img class="badge tinted w88 h31" src="https://lyra.horse/badges/lyra.horse.png"></a>
+                            <a href="https://toasty.place/" target="_blank"><img class="badge tinted w88 h31" src="https://toasty.place/images/buttons/sitebutton.gif"></a>
+                            <a href="https://darkosparko.nekoweb.org/" target="_blank"><img class="badge tinted w88 h31" src="https://darkosparko.nekoweb.org/rocket-button.gif"></a>
+                            <a href="https://duducat.moe/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/duducat.gif"></a>
+                            <a href="https://jbc.lol" target="_blank"><img class="badge tinted w88 h31" src="https://jbc.lol/imgs/buttons/jbtn.gif"></a>
+                            <a href="https://javascript.aivi.party/" target="_blank"><img class="badge tinted w88 h31" src="https://javascript.aivi.party/enable-javascript.png"></a>
+                            <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/CC-BY-NC-ND-88x31.png"></a>
+                            <img class="badge tinted w88 h31" src="assets/badges/floppy-copy.png">
+                            <img class="badge tinted w88 h31" src="assets/badges/css-difficult.png">
+                            <img class="badge w88 h31" src="assets/badges/queer-pride.png">
+                            <img class="badge tinted w88 h31" src="assets/badges/queercoded.png">
+                            <img class="badge tinted w88 h31" src="assets/badges/trans-rights-now.png">
+                        </div>
                     </section>
                     <section>
                         <div class="title-bar">
@@ -198,24 +144,43 @@
                         </div>
                         <iframe src="https://www3.cbox.ws/box/?boxid=3545093&boxtag=rRmvwj" tabindex="-1" style="width: calc(100% + 22px); height: 350px; margin: calc(-4px - var(--border-spacing)) 0 -6px -10px;"></iframe>	
                     </section>
+                    <section class="webring">
+                        <!-- <section class="webring" style="background-image: linear-gradient(45deg, #500, #500, #440, #050, #044, #005, #404, #404);"> -->
+                            <small style="float: left;"><a href="https://webring.queercoded.dev/prev?source=aivi.party"><img class="icon inline-left" src="assets/icons/rewind.png">prev</a></small>
+                            <small style="float: right;"><a href="https://webring.queercoded.dev/next?source=aivi.party">next<img class="icon inline-right" src="assets/icons/fast-forward.png"></a></small>
+                            <a href="https://webring.queercoded.dev/" target="_blank">queer coded webring</a>
+                        </section>
+                        <section class="webring">
+                            <small style="float: left;"><a href="https://hotlinewebring.club/aivi/previous"><img class="icon inline-left" src="assets/icons/rewind.png">prev</a></small>
+                            <small style="float: right;"><a href="https://hotlinewebring.club/aivi/next">next<img class="icon inline-right" src="assets/icons/fast-forward.png"></a></small>
+                            <a href="https://hotlinewebring.club/" target="_blank">hotline webring</a>
+                        </section>
+                        <section class="webring">
+                            <small style="float: left;"><a style="float: left;" href="https://webring.dinhe.net/prev/aivi.party"><img class="icon inline-left" src="assets/icons/rewind.png">prev</a></small>
+                            <small style="float: right;"><a style="float: right;" href="https://webring.dinhe.net/next/aivi.party">next<img class="icon inline-right" src="assets/icons/fast-forward.png"></a></small>
+                            <a href="https://webring.dinhe.net/" target="_blank">retronaut webring</a>
+                        </section>
+                        <section class="webring">
+                            <small style="float: left;"><a style="float: left;" href="https://webring.bucketfish.me/redirect.html?to=prev&name=aivi"><img class="icon inline-left" src="assets/icons/rewind.png">prev</a></small>
+                            <small style="float: right;"><a style="float: right;" href="https://webring.bucketfish.me/redirect.html?to=next&name=aivi">next<img class="icon inline-right" src="assets/icons/fast-forward.png"></a></small>
+                            <a href="https://webring.bucketfish.me/index.html" target="_blank">bucket webring</a>
+                            <small><a href="https://webring.bucketfish.me/redirect.html?to=random&name=aivi" target="_blank">(rand)</a></small>
+                        </section>
+                        <section class="webring">
+                            <small style="float: left;"><a style="float: left;" href="https://baccyflap.com/noai/?prv&s=aiv"><img class="icon inline-left" src="assets/icons/rewind.png">prev</a></small>
+                            <small style="float: right;"><a style="float: right;" href="https://baccyflap.com/noai/?nxt&s=aiv">next<img class="icon inline-right" src="assets/icons/fast-forward.png"></a></small>
+                            <a href="https://baccyflap.com/noai" target="_blank">no ai webring</a>
+                            <small><a href="https://baccyflap.com/noai/?rnd" target="_blank">(rand)</a></small>
+                        </section>
                     <section style="padding-bottom: 0; overflow: hidden;">
                         <div class="title-bar">
                             <p style="float: right;"><small class="text">version: <span class="success num">6<span id="changelogCommitDate"><span class="danger">.X.X.X</span></span></span> commit: <span id="changelogCommitId" class="success num"><span class="danger">LOADING</span></span></small></p>
                             <small class="bright text"><img class="icon inline-left" src="assets/icons/edit.png">CHANGELOG</small>
                         </div>
-                        <div id="changelog" style="height: 300px; margin-top: calc(-4px - var(--border-spacing)); padding: 12px 0; overflow-y: scroll; mask-image: linear-gradient(0deg, #0000 0%, #fff 20%);"><p style="text-align: center;"><br><img class="icon" src="assets/icons/loading.gif"></p><script>loadElement("changelog.html", "changelog");</script></div>
+                        <div id="changelog" style="height: 300px; margin-top: calc(-4px - var(--border-spacing)); padding: 12px 0; overflow-y: scroll; mask-image: linear-gradient(0deg, #0000 0%, #fff 20%);"><p style="text-align: center;"><br><small><span class="danger"><img class="icon inline-left" src="assets/icons/loading.gif">loading changelog</span></small></p><script>loadElement("changelog.html", "changelog");</script></div>
                     </section>
                 </td>
                 <td class="secondaryColumn">
-                    <section style="aspect-ratio: 1;">
-                        <div class="title-bar">
-                            <p style="float: right;"><small><a href="gallery.html">gallery<img class="icon" src="assets/icons/arrow-r.png"></a></small></p>
-                            <small class="bright text"><img class="icon inline-left" src="assets/icons/image.png">LATEST ARTWORK</small>
-                        </div>
-                        <a href="gallery.html?view=art2611">
-                            <img class="tinted thumbnailImage" alt="Aria's sona looking surprised and pointing at text that says 'ARIAJB.NET'." style="object-position: 0% 50%;" src="https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ouvu3umdjiwzywo53srxspur/bafkreibh6h5umpamf5bq46ceprignwjaunyjtqbgiylibymv3gwynyk7oi@jpeg">
-                        </a>
-                    </section>
                     <section>
                         <div class="title-bar">
                             <p style="float: right;"><small><a href="assets/index.html">assets<img class="icon" src="assets/icons/arrow-r.png"></a></small></p>
@@ -256,6 +221,15 @@
                             </tr>
                         </table>
                     </section>
+                    <section style="aspect-ratio: 1;">
+                        <div class="title-bar">
+                            <p style="float: right;"><small><a href="gallery.html">gallery<img class="icon" src="assets/icons/arrow-r.png"></a></small></p>
+                            <small class="bright text"><img class="icon inline-left" src="assets/icons/image.png">LATEST ARTWORK</small>
+                        </div>
+                        <a href="gallery.html?view=art2611">
+                            <img class="tinted thumbnailImage" alt="Aria's sona looking surprised and pointing at text that says 'ARIAJB.NET'." style="object-position: 0% 50%;" src="https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ouvu3umdjiwzywo53srxspur/bafkreibh6h5umpamf5bq46ceprignwjaunyjtqbgiylibymv3gwynyk7oi@jpeg">
+                        </a>
+                    </section>
                     <section>
                         <div class="title-bar">
                             <small class="bright text"><img class="icon inline-left" src="assets/icons/newspaper.png">RANDOM COOL WEBSITE</small>
@@ -276,6 +250,8 @@
                         </ul>
                         <hr>
                         <ul> 
+                            <li>embedded partyclock</li>
+                            <li>glowing flickering symbols</li>
                             <li>desktop aesthetic w/ top bar, time, battery, etc</li>
                             <li><s>compress compress compress!!</s></li>
                             <li>make more web friends</li>

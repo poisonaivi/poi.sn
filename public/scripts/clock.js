@@ -1,18 +1,18 @@
 function updateClockTime() {
     const date = new Date();
     const clockOptions = {
-        timeZone: 'America/New_York',
+        // timeZone: 'America/New_York',
         hour12: false,
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit'
     }, formatter = new Intl.DateTimeFormat([], clockOptions);
     var time = formatter.format(date);
-    var hours = time.slice(0, 2);
-    var minutes = time.slice(3, 5);
+    // var hours = time.slice(0, 2);
+    // var minutes = time.slice(3, 5);
     var seconds = time.slice(6, 8);
     var milliseconds = date.getMilliseconds();
-    document.getElementById("localTime").innerHTML = hours + ":" + minutes + ":" + seconds;
+    document.getElementById("localTime").innerHTML = seconds;
     try {
         document.getElementById("unixTime").innerHTML = Date.now().toString().slice(0, -3);
     } catch {}
