@@ -110,8 +110,8 @@ body {
 }
 main {
     filter: var(--crt-filter);
-    width: 1000px;
     margin: 0 auto;
+    width: 1000px;
 }
 h1, h2, .h2, h3, h4, h5, h6 {
     margin: 0;
@@ -128,7 +128,7 @@ h1, h2, .h2, h3, h4, h5, h6 {
     }
 }
 h1 {
-    font-size: 120px;
+    font-size: 110px;
 }
 h2, .h2 {
     font-size: 54px;
@@ -325,6 +325,7 @@ iframe {
 code, textarea, .key {
     font-size: 0.8em;
     font-family: "JetBrains Mono", monospace;
+    translate: 0 -2px;
     text-shadow: none;
     color: var(--text);
     background-color: var(--section-b);
@@ -334,7 +335,6 @@ code, textarea, .key {
 .key {
     display: inline-block;
     position: relative;
-    translate: 0 -2px;
     margin: 0 2px;
     padding: 0 4px;
     border-style: solid;
@@ -343,7 +343,7 @@ code, textarea, .key {
 }
 textarea {
     display: block;
-    padding: 8px;
+    padding: 5px;
     box-sizing: border-box;
     white-space: nowrap;
     resize: none;
@@ -499,7 +499,7 @@ marquee {
     background: linear-gradient(var(--accent-c) 40%, var(--accent-b) 90%);
     white-space: nowrap;
     border-radius: 20px;
-    box-shadow: inset 0 0 3px var(--accent), inset 0 -2px 2px var(--accent), 0 0 4px var(--accent);
+    box-shadow: inset 0 0 3px var(--accent), inset 0 -2px 2px var(--accent), 0 0 4px var(--accent), 0 0 30px #000;
     z-index: 2;
     &:hover {
         transition: opacity 150ms cubic-bezier(0, 5, 1, -4);

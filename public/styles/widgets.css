@@ -4,12 +4,14 @@
 }
 .changelog tr td {
     &:first-of-type {
-        text-align: right;
-        width: 90px;
-        padding-right: 10px;
+        transform-origin: 0.35em 0.65em;
+        rotate: 90deg;
+        max-width: 1.5em;
     }
     p {
         margin-bottom: 18px;
+        min-height: 80px;
+
     }
 }
 .changelog tr:first-child td:first-child {

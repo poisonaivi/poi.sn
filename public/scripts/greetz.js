@@ -35,12 +35,10 @@ function updateFunTitle() {
         "dear internet stranger,",
         "greetings, traveller",
         "welcome, stranger",
-        "hello, voyager",
         "one of the sites of all time",
         "independent webber",
         "somewhere in cyberspace",
         "your internet is working",
-        "feature, not a bug",
         "scrapers begone",
         "beware of the cat",
         "beware of the hyena",
@@ -58,7 +56,7 @@ function updateFunTitle() {
         "headpats accepted here",
         "covered in bite marks",
         "you're my favorite visitor btw",
-        "all i got was this lousy title",
+        "all i got was this lousy website",
         "you going up or down?",
         "are you a cop?",
         "you seem cool",
@@ -85,11 +83,19 @@ function updateFunTitle() {
         "do not consume in large quantities",
         "change requires change",
         "she's purple for an amazing reason",
-        "this product contains chemicals"
+        "this product is full of chemicals",
+        "holy cow",
+        "welcome home",
+        "what can i do for you?",
+        "wake up. wake up. wake up. wake up.",
+        "wait. they haven't told you?",
+        "is this your card?",
+        "oh boy i hope its friday",
+        "you ain't seen nothing yet",
     ];
     document.getElementById("funTitle").innerHTML = "";
-    nextTitle(titles[Math.floor(Math.random() * titles.length)]);
-    // nextTitle(titles[titles.length - 1]);
+    // nextTitle(titles[Math.floor(Math.random() * titles.length)]);
+    nextTitle(titles[titles.length - 1]);
     setInterval(() => {
         nextTitle(titles[Math.floor(Math.random() * titles.length)]);
     }, 10000);
