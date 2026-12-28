@@ -582,3 +582,13 @@ marquee {
     84% {opacity: 1;}
     100% {opacity: 1;}
 }
+@keyframes pulse-slow {
+    0% {filter: brightness(1);}
+    7.5% {filter: brightness(1.75);}
+    15% {filter: brightness(1);}
+}
+@keyframes pulse-medium {
+    0% {filter: brightness(1);}
+    20% {filter: brightness(1.75);}
+    40% {filter: brightness(1);}
+}
