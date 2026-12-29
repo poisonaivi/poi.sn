@@ -94,17 +94,33 @@ async function updateLastPlayed() {
     }
     setTimeout("updateLastPlayed()", 10000);
 }
-async function updateCommitInfo() {
+async function updateWebsiteInfo() {
+    let secondsSince = Math.floor(Date.now() / 1000) - 1708578000;
+    let yearsSince = Math.floor(secondsSince / 31556952);
+    let monthsSince = Math.floor(secondsSince % 31556952 / 2629746);
+    document.getElementById("timesincecreation").innerHTML = yearsSince + " Y " + monthsSince + " M";
     try {
         const res = await fetch("https://api.github.com/repos/poisonaivi/poi.sn/commits/main");
+        if (!res.ok) {
+            document.getElementById("commithash").innerHTML = "<span class='danger'>API_ERROR</span>";
+            document.getElementById("versionnumber").innerHTML = "<span class='danger'>API_ERROR</span>";
+            throw new Error("Failed to fetch.");
+        }
+        let resJSON = await res.json();
+        let date = new Date(resJSON.commit.committer.date);
+        document.getElementById("versionnumber").innerHTML = "6." + date.getUTCFullYear().toString().substring(2, 4) + "." + (date.getUTCMonth() + 1) + "." + (date.getUTCDate());
+        document.getElementById("commithash").innerHTML = resJSON.sha.toUpperCase().substring(33, 40);
+    } catch (error) {
+        console.error(error);
+    }   
+    try {
+        const res = await fetch("https://api.github.com/repos/poisonaivi/poi.sn/commits?sha=main&per_page=1&page=1");
         if (!res.ok) {
             document.getElementById("changelogCommitId").innerHTML = "<span class='danger'>API   ERROR</span>";
             throw new Error("Failed to fetch.");
         }
-        const resJSON = await res.json();
-        const date = new Date(resJSON.commit.committer.date);
-        document.getElementById("changelogCommitDate").innerHTML = "." + date.getUTCFullYear().toString().slice(2, 4) + "." + (date.getUTCMonth() + 1) + "." + (date.getUTCDate());
-        document.getElementById("changelogCommitId").innerHTML = resJSON.sha.toUpperCase();
+        const resHeaders = await res.headers.get("link");
+        document.getElementById("commitcount").innerHTML = parseInt(resHeaders.substring(176, 181));
     } catch (error) {
         console.error(error);
     }   

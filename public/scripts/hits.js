@@ -18,9 +18,7 @@ async function updateHits() {
         }
         const resJSON = await res.json();
         const hits = resJSON.hits;
-        const hitsFixedLength = String(hits).padStart(6, '?');
-        const hitsFormatted = hitsFixedLength.replaceAll("?", "<span class='text num pad'>?</span>");
-        document.getElementById("hitcount").innerHTML = hitsFormatted;
+        document.getElementById("hitcount").innerHTML = hits;
     } catch (error) {
         console.error(error);
     }

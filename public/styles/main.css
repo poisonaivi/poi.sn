@@ -168,9 +168,8 @@ a, a p {
         text-shadow: 0.032em 0.032em var(--link-b), 0.032em -0.032em var(--link-b), -0.032em -0.032em var(--link-b), -0.032em 0.032em var(--link-b), 0.092em 0.092em var(--shadow);
     }
     .badge:hover {
-        border: 1px dashed var(--link);
+        outline: 1px dashed var(--link);
         box-shadow: 0 0 8px var(--link);
-        box-sizing: border-box;
     }
 }
 a > .tinted:hover.badge, a > .badge:hover {
@@ -198,6 +197,18 @@ section {
         padding: 1px var(--border-spacing);
         border-radius: calc(var(--border-radius) - 5px);
         outline: var(--hidden-border-width) dashed var(--border);
+    }
+    .lead-away {
+        position: absolute;
+        right: 0px;
+        top: 0;
+        z-index: 10;
+        background-color: #000;
+        padding: 0 6px;
+        line-height: 1em;
+        border-bottom-left-radius: 10px;
+        outline: solid 2px #323;
+        box-shadow: -2px 0 18px #000;
     }
     section {
         border-radius: calc(var(--border-radius) - var(--border-spacing));
@@ -381,12 +392,12 @@ marquee {
     font-family: "Segris 16", "JetBrains Mono", monospace;
     white-space-collapse: preserve;
     &.pad {
-        opacity: 0.1;
+        opacity: 0.2;
         text-shadow: none;
     }
     &.bg {
         position: absolute;
-        opacity: 0.1;
+        opacity: 0.2;
         text-shadow: none;
     }
     &.success, .success {
