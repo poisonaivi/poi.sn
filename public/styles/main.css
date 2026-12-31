@@ -68,7 +68,7 @@
     --magenta-filter: sepia(1) hue-rotate(240deg) saturate(2) brightness(0.75);
     --d-crt-overlay: linear-gradient(0deg, #0006 10%, #0000 40%, #0000 60%, #0006 90%), linear-gradient(90deg, #7701 10%, #2261 40%, #2261 60%, #7701 90%);
     --crt-overlay: var(--d-crt-overlay);
-    --d-crt-filter: brightness(1.5) saturate(1.3) blur(0.5px);
+    --d-crt-filter: brightness(1.3) saturate(1.3) blur(0.5px);
     --crt-filter: var(--d-crt-filter);
     --d-flicker-anim: 0.7s linear infinite flicker;
     --flicker-anim: var(--d-flicker-anim);
@@ -84,8 +84,12 @@
     color: var(--text);
     -webkit-text-size-adjust: none;
 }
+html {
+    height: 100%;
+}
 body {
     margin: 0;
+    height: 100%;
     box-sizing: border-box;
     background-color: black;
     background-image: url("/assets/images/background-tile.png");
@@ -545,6 +549,53 @@ marquee {
 }
 #accessibility {
     position: absolute;
+}
+#weather {
+    #snow, #snowfar, #snowfarther, #snowfarthest {
+        position: fixed;
+        z-index: 10000;
+        pointer-events: none;
+        image-rendering: pixelated;
+        background-image: url("/assets/images/snow-tile.png");
+        width: 100lvw;
+        height: 100lvh;
+    }
+    #snow {
+        opacity: 0.7;
+        background-size: 580px;
+        animation: snow 30s linear infinite;
+    }
+    #snowfar {
+        opacity: 0.5;
+        background-size: 500px;
+        animation: snowslow 30s linear infinite;
+    }
+    #snowfarther {
+        opacity: 0.4;
+        background-size: 440px;
+        animation: snowslower 30s linear infinite;
+    }
+    #snowfarthest {
+        opacity: 0.3;
+        background-size: 400px;
+        animation: snowslowest 30s linear infinite;
+    }
+}
+@keyframes snow {
+    0% {background-position: 0 0;}
+    100% {background-position: calc(580px * 1) calc(580px * 2);}
+}
+@keyframes snowslow {
+    0% {background-position: 0 0;}
+    100% {background-position: calc(500px * 2) calc(500px * 3);}
+}
+@keyframes snowslower {
+    0% {background-position: 0 0;}
+    100% {background-position: calc(440px * -1) calc(440px * 2);}
+}
+@keyframes snowslowest {
+    0% {background-position: 0 0;}
+    100% {background-position: calc(400px * -2) calc(400px * 3);}
 }
 @keyframes blink {
     0% {

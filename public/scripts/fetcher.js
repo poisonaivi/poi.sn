@@ -1,3 +1,8 @@
+window.addEventListener("DOMContentLoaded", () => {
+    updateWebsiteInfo();
+    updateLastPlayed();
+    updateDiscord();
+});
 async function updateDiscord() {
     const presenceLabel = document.getElementById("presenceLabel");
     const presenceIcon = document.getElementById("presenceIcon");

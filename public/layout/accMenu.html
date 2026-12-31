@@ -15,7 +15,7 @@
     #acc-button {
         width: 45px;
         aspect-ratio: 1;
-        z-index: 10000;
+        z-index: 10001;
         position: fixed;
         left: 10px;
         bottom: 10px;
@@ -38,7 +38,7 @@
         max-width: 100vw;
         min-height: fit-content;
         max-height: 100vh;
-        z-index: 10001;
+        z-index: 10002;
         position: fixed;
         left: 10px;
         bottom: 10px;
@@ -106,8 +106,11 @@
     <div class="acc-options">
         <fieldset>
             <legend><b>Visuals</b></legend>
-            <input type="checkbox" id="novfx" onclick="accChange();">
-            <label for="novfx">disable visual effects</label>
+            <input type="checkbox" id="nocrt" onclick="accChange();">
+            <label for="nocrt">disable CRT effect</label>
+            <br>
+            <input type="checkbox" id="noweather" onclick="accChange();">
+            <label for="noweather">disable weather effect</label>
             <br>
             <input type="checkbox" id="contrast" onclick="accChange();">
             <label for="contrast">increase contrast</label>

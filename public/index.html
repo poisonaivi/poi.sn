@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=0.38">
     <title>poi.sn</title>
     <script src="scripts/loader.js"></script>
-    <script src="scripts/greetz.js"></script>
     <script src="scripts/hits.js"></script>
     <script src="scripts/fetcher.js"></script>
+    <script src="scripts/ambient.js"></script>
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/widgets.css">
     <link rel="icon" href="assets/branding/favicon.png">
     <link rel="apple-touch-icon" href="assets/branding/favicon-l.png"/>
-    <script>registerHit();</script>
 </head>
-<div id="accessibility" hidden><script defer src="scripts/accessibility.js"></script></div>
 <body>
+    <div id="accessibility" hidden><script defer src="scripts/accessibility.js"></script></div>
+    <div id="weather"><div id="snow"></div><div id="snowfar"></div><div id="snowfarther"></div><div id="snowfarthest"></div></div>
     <main>
         <header id="header">
             <section id="header-section" style="height: 240px; border-bottom-right-radius: 0;">
@@ -49,8 +49,6 @@
                         </div>
                         <p><span id="statusLabel"><small><span class="danger"><img class="icon inline-left" src="assets/icons/loading.gif">loading presence</span></small></span></p>
                         <p><small><span id="playingLabel">listened to</span> <span id="titleLabel">a song</span> by <span id="artistLabel">someone</span> <span id="playTimeLabel">some time ago</span>. <a href="https://www.last.fm/user/psnaivi" target="_blank">see history</a></small></p>
-                        <script>updateLastPlayed();</script>
-                        <script>updateDiscord();</script>
                     </section>
                     <section>
                         <div class="title-bar">
@@ -62,8 +60,6 @@
                         <a href="blog/controlled-burn.html"><p><small>October 24, 2026</small><br><img class="icon inline-left" src="assets/icons/sun.png">A Controlled Burn<br><small>Physical and Metaphorical Implications of Fire in <i>The Road</i></small></p></a>
                         <hr>
                         <a href="blog/living-to-die.html"><p><small>October 6, 2026</small><br><img class="icon inline-left" src="assets/icons/sun.png">Living to Die<br><small>A Review of Kazuo Ishiguro's 2005 Novel, <i>Never Let Me Go</i></small></p></a>
-                        <!-- <hr> -->
-                        <!-- <a href="/blog/need-to-know.html"><p><small>September 21, 2026</small><br><img class="icon inline-left" src="/assets/icons/sun.png">The Need to Know<br><small>An Analysis of E.M. Forster's 1909 Short Story, "The Machine Stops"</small></p></a> -->
                     </section>
                 </td>
                 <td class="primaryColumn" style="height: inherit;">
@@ -85,10 +81,8 @@
                                     <td style="width: 30%"><a href="guestbook.html"><img class="icon" src="assets/icons/book.png"><br><img class="icon inline-left" src="assets/icons/arrow-f.png" style="animation: shake 1s steps(1) infinite;">guestbook<img class="icon inline-right" src="assets/icons/arrow-b.png" style="animation: shake 1s steps(1) 500ms infinite;"></a></td>
                                 </tr>
                             </table>
-                            <!-- <p>i <span class="important">pride</span> myself in creating things with my own two paws, and i hope you do too. if you take anything away from your visit, let it be <span class="important">inspiration</span>. i encourage you to use devtools. you can also take whatever you'd like from my <a href="assets/index.html">asset collection</a>.</p> -->
                         </div>
-                        <script>updateGreeting();</script>
-                        <script>updateFunTitle();</script>
+                        <script src="scripts/greetz.js"></script>
                     </section>
                 </td>
             </tr>
@@ -158,7 +152,7 @@
                             <p style="float: right;"><small><a href="gallery.html">gallery<img class="icon" src="assets/icons/arrow-r.png"></a></small></p>
                             <small class="bright text"><img class="icon inline-left" src="assets/icons/image.png">LATEST ARTWORK</small>
                         </div>
-                        <a href="gallery.html?view=art2611">
+                        <a href="gallery.html?view=art2612">
                             <img class="tinted thumbnailImage" alt="Aivi the hyena drawn with colored pencil." style="object-position: 20% 50%;" src="https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ouvu3umdjiwzywo53srxspur/bafkreihdlxpge73yzxkkqzx6fsyt7icuwr7g3g66luzn3niscxzew2asfa@jpeg">
                         </a>
                     </section>
@@ -206,13 +200,11 @@
                             </tr>
                             <tr style="height: 3em;">
                                 <td><small>age</small><br><span id="timesincecreation" class="success num"><span class="danger">- Y -- M</span></span></td>
-                                <td><small>prev. domains</small><br><span class="success num">7</span></td>
+                                <td><small>prev. domains</small><br><span class="success num">6</span></td>
                                 <td><small>redesigns</small><br><span class="success num">6</span></td>
                                 <td><small>what</small><br><span class="success num">WHAT</span></td>
                             </tr>
                         </table>
-                        <script>updateHits();</script>
-                        <script>updateWebsiteInfo();</script>
                     </section>
                     <section class="webring" style="animation: pulse-medium 4s linear infinite; background-image: linear-gradient(45deg, #500, #500, #440, #050, #044, #005, #404, #404);">
                         <small style="float: left;"><a href="https://webring.queercoded.dev/prev?source=aivi.party"><img class="icon inline-left" src="assets/icons/rewind.png">prev</a></small>

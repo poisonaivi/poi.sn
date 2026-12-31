@@ -1,3 +1,5 @@
+updateGreeting();
+updateFunTitle();
 function updateGreeting() {
     const hour = new Date().getHours();
     const greeting = document.getElementById("greeting");
@@ -100,7 +102,6 @@ function updateFunTitle() {
         nextTitle(titles[Math.floor(Math.random() * titles.length)]);
     }, 10000);
 }
-
 function nextTitle(title) {
     let currentTitle = document.getElementById("funTitle");
     let caret = document.getElementById("funTitleCaret");

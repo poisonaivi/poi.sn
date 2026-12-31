@@ -1,3 +1,7 @@
+window.addEventListener("DOMContentLoaded", () => {
+    registerHit();
+    updateHits();
+});
 async function registerHit() {
     if (window.location.href.includes("://poi.sn/")) {
         try {

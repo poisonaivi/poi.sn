@@ -9,8 +9,8 @@ function accMenuClose() {
     menu.style.visibility = "hidden";
 }
 function accRecall() {
-    optionIds = ["novfx", "contrast", "monofont"];
-    options = [false, false, false];
+    optionIds = ["nocrt", "noweather", "contrast", "monofont"];
+    options = [false, false, false, false];
     for (let i = 0; i < options.length; i++) {
         if (localStorage.getItem(optionIds[i])) {
             options[i] = true;
@@ -49,6 +49,11 @@ function accApply() {
         root.style.setProperty('--flicker-anim', 'var(--d-flicker-anim');
     }
     if (options[1]) {
+        document.getElementById("weather").hidden = true;
+    } else {
+        document.getElementById("weather").hidden = false;
+    }
+    if (options[2]) {
         root.style.setProperty('--border', '#858');
         root.style.setProperty('--border-b', '#212');
         root.style.setProperty('--small-text', '#888');
@@ -71,7 +76,7 @@ function accApply() {
         root.style.setProperty('--danger-b', 'var(--d-danger-b)');
         root.style.setProperty('--hidden-border-width', '0px');
     }
-    if (options[2]) {
+    if (options[3]) {
         root.style.setProperty('--font-family', "acc-monospace");
         root.style.setProperty('--font-family-s', "acc-monospace");
     } else {
