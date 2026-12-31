@@ -131,6 +131,12 @@ h1, h2, .h2, h3, h4, h5, h6 {
         text-shadow: 0 0 0.5em var(--accent);
     }
 }
+h1, h2 {
+    text-shadow: 0.032em 0.032em var(--accent-b), 0.032em -0.032em var(--accent-b), -0.032em -0.032em var(--accent-b), -0.032em 0.032em var(--accent-b), -0.032em -0.064em 0 #fcf, 0.032em -0.064em 0 #fcf, 0.092em 0.092em var(--shadow), 0 0 0.5em var(--accent);
+    span.success {
+        text-shadow: 0.032em 0.032em var(--success-b), 0.032em -0.032em var(--success-b), -0.032em -0.032em var(--success-b), -0.032em 0.032em var(--success-b), -0.032em -0.064em 0 #cfc, 0.032em -0.064em 0 #cfc, 0.092em 0.092em var(--shadow), 0 0 0.5em var(--success) !important;
+    }
+}
 h1 {
     font-size: 110px;
 }
@@ -514,7 +520,7 @@ marquee {
     background: linear-gradient(var(--accent-c) 40%, var(--accent-b) 90%);
     white-space: nowrap;
     border-radius: 20px;
-    box-shadow: inset 0 0 3px var(--accent), inset 0 -2px 2px var(--accent), 0 0 4px var(--accent), 0 0 30px #000;
+    box-shadow: inset 0 0 3px var(--accent), inset 0 -2px 2px var(--accent), 0 0 4px var(--accent), 0 -4px 0 #fcf, 0 0 30px #000;
     z-index: 2;
     &:hover {
         transition: opacity 150ms cubic-bezier(0, 5, 1, -4);
@@ -534,7 +540,7 @@ marquee {
     }
     &.selected {
         background: linear-gradient(var(--success-c) 40%, var(--success-b));
-        box-shadow: inset 0 0 3px var(--success), inset 0 -2px 2px var(--success), 0 0 8px var(--success);
+        box-shadow: inset 0 0 3px var(--success), inset 0 -2px 2px var(--success), 0 0 8px var(--success), 0 -4px 0 #cfc, 0 0 30px #000;
         z-index: 1;
         &::before {
             background: linear-gradient(var(--warning), #0000 70%);
@@ -568,17 +574,17 @@ marquee {
     #snowfar {
         opacity: 0.5;
         background-size: 500px;
-        animation: snowslow 30s linear infinite;
+        animation: snowslow 31s linear infinite;
     }
     #snowfarther {
         opacity: 0.4;
         background-size: 440px;
-        animation: snowslower 30s linear infinite;
+        animation: snowslower 32s linear infinite;
     }
     #snowfarthest {
         opacity: 0.3;
         background-size: 400px;
-        animation: snowslowest 30s linear infinite;
+        animation: snowslowest 33s linear infinite;
     }
 }
 @keyframes snow {

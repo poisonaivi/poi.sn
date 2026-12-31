@@ -82,7 +82,6 @@ function updateFunTitle() {
         "do not consume in large quantities",
         "change requires change",
         "she's purple for an amazing reason",
-        "this product is full of chemicals",
         "holy cow",
         "welcome home",
         "what can i do for you?",

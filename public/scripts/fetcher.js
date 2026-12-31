@@ -88,7 +88,7 @@ async function updateLastPlayed() {
             } else {
                 var timeFormatted = Math.floor(timeSince / 86400);
                 if (timeFormatted == 1)
-                    timeFormatted = "a day ago";
+                    timeFormatted = "yesterday";
                 else
                     timeFormatted += " days ago";
             }
