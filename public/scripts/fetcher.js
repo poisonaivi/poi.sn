@@ -97,7 +97,6 @@ async function updateLastPlayed() {
     } catch (error) {
         console.error(error);
     }
-    setTimeout("updateLastPlayed()", 10000);
 }
 async function updateWebsiteInfo() {
     let secondsSince = Math.floor(Date.now() / 1000) - 1708578000;

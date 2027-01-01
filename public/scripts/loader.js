@@ -14,7 +14,7 @@ async function loadElement(filename, elementid) {
         const res = await fetch("/layout/" + filename);
         if (!res.ok) {
             element.innerHTML = "<span class='danger'>Element failed to load.</span>";
-            throw new Error("Failed to fetch element.");
+            throw new Error("Failed to fetch element " + filename + ".");
         }
         element.innerHTML = await res.text();
     } catch (error) {

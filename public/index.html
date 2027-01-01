@@ -15,7 +15,10 @@
 </head>
 <body>
     <div id="accessibility" hidden><script defer src="scripts/accessibility.js"></script></div>
-    <div id="weather"><div id="snow"></div><div id="snowfar"></div><div id="snowfarther"></div><div id="snowfarthest"></div></div>
+    <div id="weather">
+        <!-- <div id="rain"></div><div id="rainfar"></div><div id="rainfarther"></div><div id="rainfarthest"></div> -->
+        <div id="snow"></div><div id="snowfar"></div><div id="snowfarther"></div><div id="snowfarthest"></div>
+    </div>
     <main>
         <header id="header">
             <section id="header-section" style="height: 240px; border-bottom-right-radius: 0;">
@@ -41,7 +44,7 @@
         </header>
         <noscript><section class="danger"><div class="title-bar"><small class="bright danger"><img class="icon inline-left" src="assets/icons/error.png">ERROR</small></div><h3 class="danger">JavaScript disabled</h3><p>congrats, you tripped the noscript element! this site isn't gonna steal your data, but it relies on scripts to display navigation elements, fetch widget content, and apply accessibility settings. consider <a href="https://javascript.aivi.party/" target="_blank">enabling JavaScript</a> or whitelisting this site</p></section></noscript>
         <table>
-            <tr style="height: 1px;">
+            <tr style="height: 0;">
                 <td class="secondaryColumn">
                     <section id="discordSection">
                         <div class="title-bar">
@@ -63,7 +66,7 @@
                     </section>
                 </td>
                 <td class="primaryColumn" style="height: inherit;">
-                    <section style="overflow: hidden; box-sizing: border-box; min-height: 450px; height: calc(100% + var(--border-width)); transform: translateY(calc(0px - (var(--border-spacing) + var(--border-width)))); border-top-left-radius: 0; border-top-right-radius: 0; border-top-style: dashed;">
+                    <section style="overflow: hidden; box-sizing: border-box; min-height: 480px; height: calc(100% + var(--border-width)); transform: translateY(calc(0px - (var(--border-spacing) + var(--border-width)))); border-top-left-radius: 0; border-top-right-radius: 0; border-top-style: dashed;">
                         <img src="assets/images/streetlamp-snow.png" style="position: absolute; bottom: -24px; left: 0; width: 100%; z-index: 0;" draggable="false">
                         <div style="position: relative; z-index: 1;">
                             <h3 style="white-space: nowrap; width: 660px; height: 1.3em;"><span id="funTitle">somewhere in cyberspace</span><span id="funTitleCaret" style="margin-left: -0.125em; animation: blink 1s steps(1) infinite;">|</span></h3>
@@ -99,33 +102,35 @@
                         <small class="bright text"><img class="icon inline-left" src="assets/icons/heart.png">WEB FRIENDS AND COOL SITES</small>
                     </div>
                     <div style="font-size: 0; text-align: center;">
-                        <a href="https://poi.sn/" target="_blank"><img class="badge w88 h31" src="assets/badges/88x31.gif"></a>
                         <a href="https://queercoded.dev/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/queer-coded.gif"></a>
-                        <a href="https://lambdalemon.gay/" target="_blank"><img class="badge tinted w88 h31" src="https://lambdalemon.gay/geocities-new.gif"></a>
                         <a href="https://okayso.garden/" target="_blank"><img class="badge tinted w88 h31" src="https://okayso.garden/assets/okayso.gif"></a>
+                        <a href="https://lambdalemon.gay/" target="_blank"><img class="badge tinted w88 h31" src="https://lambdalemon.gay/geocities-new.gif"></a>
                         <a href="https://ariajb.net/" target="_blank"><img class="badge tinted w88 h31" src="https://ariajb.net/assets/buttons/ariajb.png"></a>
                         <a href="https://westofjune.com/" target="_blank"><img class="badge tinted w88 h31" src="https://westofjune.com/images/June88-31.png"></a>
-                        <a href="https://popop614.neocities.org/" target="_blank"><img class="badge tinted w88 h31" src="https://popop614.neocities.org/8831.png"></a>
                         <a href="https://eyeorb.net/" target="_blank"><img class="badge tinted w88 h31" src="https://eyeorb.net/site_button.gif"></a>
                         <!-- <a href="https://whirlwindnoa.moe/" target="_blank"><img class="badge tinted w88 h31" src="https://whirlwindnoa.moe/img/noa.gif"></a> -->
-                        <a href="https://rice.place/" target="_blank"><img class="badge tinted w88 h31" src="https://rice.place/button/riceus.gif"></a>
                         <a href="https://dimden.dev/" target="_blank"><img class="badge tinted w88 h31" src="https://dimden.dev/services/images/88x31.gif"></a>
+                        <a href="https://rice.place/" target="_blank"><img class="badge tinted w88 h31" src="https://rice.place/button/riceus.gif"></a>
                         <a href="https://nekoweb.org/" target="_blank"><img class="badge tinted w88 h31" src="https://nekoweb.org/assets/buttons/button3.gif"></a>
                         <a href="https://neocities.org/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/web-design-passion.gif"></a>
-                        <a href="https://eightyeightthirty.one/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/eightyeightthirty-one.png"></a>
-                        <a href="https://melankorin.net/" target="_blank"><img class="badge tinted w88 h31" src="https://melankorin.net/assets/img/buttons/button-1.gif"></a>
+                        <a href="https://melankorin.net/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/melankorin.gif"></a>
                         <a href="https://lyra.horse/" target="_blank"><img class="badge tinted w88 h31" src="https://lyra.horse/badges/lyra.horse.png"></a>
-                        <a href="https://toasty.place/" target="_blank"><img class="badge tinted w88 h31" src="https://toasty.place/images/buttons/sitebutton.gif"></a>
                         <a href="https://darkosparko.nekoweb.org/" target="_blank"><img class="badge tinted w88 h31" src="https://darkosparko.nekoweb.org/rocket-button.gif"></a>
-                        <a href="https://duducat.moe/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/duducat.gif"></a>
-                        <a href="https://jbc.lol" target="_blank"><img class="badge tinted w88 h31" src="https://jbc.lol/imgs/buttons/jbtn.gif"></a>
+                        <a href="https://toasty.place/" target="_blank"><img class="badge tinted w88 h31" src="https://toasty.place/images/buttons/sitebutton.gif"></a>
+                        <a href="https://radiolights.neocities.org/" target="_blank"><img class="badge tinted w88 h31" src="https://radiolights.neocities.org/button.gif"></a>
+                        <a href="https://duducat.moe/" target="_blank"><img class="badge tinted w88 h31" src="https://duducat.moe/index/res/buttons/duducat.gif"></a>
+                        <a href="https://tabf5.com/" target="_blank"><img class="badge tinted w88 h31" src="https://tabf5.com/img/button.gif"></a>
+                        <a href="https://eightyeightthirty.one/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/eightyeightthirty-one.png"></a>
                         <a href="https://javascript.aivi.party/" target="_blank"><img class="badge tinted w88 h31" src="https://javascript.aivi.party/enable-javascript.png"></a>
                         <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank"><img class="badge tinted w88 h31" src="assets/badges/CC-BY-NC-ND-88x31.png"></a>
+                        <br>
+                        <img class="badge tinted w88 h31" src="assets/badges/tranarchy.gif">
                         <img class="badge tinted w88 h31" src="assets/badges/floppy-copy.png">
                         <img class="badge tinted w88 h31" src="assets/badges/css-difficult.png">
                         <img class="badge w88 h31" src="assets/badges/queer-pride.png">
                         <img class="badge tinted w88 h31" src="assets/badges/queercoded.png">
                         <img class="badge tinted w88 h31" src="assets/badges/trans-rights-now.png">
+                        <img class="badge tinted w88 h31" src="assets/badges/ie_exploder.gif">
                     </div>
                 </section>
             </td>
@@ -185,6 +190,7 @@
                         </ul>
                         <hr>
                         <ul> 
+                            <li>make my own guestbook db</li>
                             <li>glowing flickering symbols</li>
                             <li>desktop aesthetic w/ top bar, time, battery, etc</li>
                             <li>make more web friends</li>

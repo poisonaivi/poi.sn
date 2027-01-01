@@ -547,27 +547,37 @@ marquee {
         }
     }
 }
-#footer {
-    image-rendering: pixelated;
+footer {
+    image-rendering: pixelated !important;
     img {
-        filter: brightness(0.3); 
+        filter: brightness(0.3) !important; 
     }
 }
 #accessibility {
     position: absolute;
 }
 #weather {
+    position: fixed;
+    z-index: 10000;
+    image-rendering: pixelated;
+    pointer-events: none;
+    width: 100lvw;
+    height: 100lvh;
+    #snow, #snowfar, #snowfarther, #snowfarthest, #rain, #rainfar, #rainfarther, #rainfarthest {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+    }
     #snow, #snowfar, #snowfarther, #snowfarthest {
-        position: fixed;
-        z-index: 10000;
-        pointer-events: none;
-        image-rendering: pixelated;
         background-image: url("/assets/images/snow-tile.png");
-        width: 100lvw;
-        height: 100lvh;
+    }
+    #rain, #rainfar, #rainfarther, #rainfarthest {
+        background-image: url("/assets/images/rain-tile.png");
     }
     #snow {
-        opacity: 0.7;
+        opacity: 0.6;
         background-size: 580px;
         animation: snow 30s linear infinite;
     }
@@ -586,22 +596,58 @@ marquee {
         background-size: 400px;
         animation: snowslowest 33s linear infinite;
     }
+    #rain {
+        opacity: 0.4;
+        background-size: 580px;
+        animation: rain 0.8s linear infinite;
+    }
+    #rainfar {
+        opacity: 0.35;
+        background-size: 500px;
+        animation: rainslow 1s linear infinite;
+    }
+    #rainfarther {
+        opacity: 0.3;
+        background-size: 440px;
+        animation: rainslower 1.2s linear infinite;
+    }
+    #rainfarthest {
+        opacity: 0.25;
+        background-size: 400px;
+        animation: rainslowest 1.4s linear infinite;
+    }
 }
 @keyframes snow {
     0% {background-position: 0 0;}
-    100% {background-position: calc(580px * 1) calc(580px * 2);}
+    100% {background-position: calc(580px * 1) calc(580px * 3);}
 }
 @keyframes snowslow {
     0% {background-position: 0 0;}
-    100% {background-position: calc(500px * 2) calc(500px * 3);}
+    100% {background-position: calc(500px * 2) calc(500px * 4);}
 }
 @keyframes snowslower {
     0% {background-position: 0 0;}
-    100% {background-position: calc(440px * -1) calc(440px * 2);}
+    100% {background-position: calc(440px * -1) calc(440px * 3);}
 }
 @keyframes snowslowest {
     0% {background-position: 0 0;}
-    100% {background-position: calc(400px * -2) calc(400px * 3);}
+    100% {background-position: calc(400px * -2) calc(400px * 4);}
+}
+@keyframes rain {
+    0% {background-position: 0 0;}
+    100% {background-position: 0 calc(580px * 4);}
+}
+@keyframes rainslow {
+    0% {background-position: 25% 0;}
+    100% {background-position: 25% calc(500px * 4);}
+}
+@keyframes rainslower {
+    0% {background-position: 50% 0;}
+    100% {background-position: 50% calc(440px * 4);}
+}
+@keyframes rainslowest {
+    0% {background-position: 75% 0;}
+    100% {background-position: 75% calc(400px * 4);}
 }
 @keyframes blink {
     0% {

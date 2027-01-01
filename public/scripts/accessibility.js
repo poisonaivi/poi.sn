@@ -1,3 +1,14 @@
+loadElement("accMenu.html", "accessibility");
+const defaults = [true, true, false, false];
+const optionIds = ["yescrt", "yesweather", "contrast", "monofont"];
+var options = [...defaults];
+accRecall();
+accApply();
+addEventListener("keydown", (event) => {
+    if (event.key == "Escape")
+        accMenuClose();
+});
+
 function accMenuOpen() {
     const menu = document.getElementById("acc-menu");
     menu.style.opacity = 1;
@@ -9,11 +20,10 @@ function accMenuClose() {
     menu.style.visibility = "hidden";
 }
 function accRecall() {
-    optionIds = ["nocrt", "noweather", "contrast", "monofont"];
-    options = [false, false, false, false];
     for (let i = 0; i < options.length; i++) {
         if (localStorage.getItem(optionIds[i])) {
-            options[i] = true;
+            options[i] = !defaults[i];
+        } else {
         }
     }
 }
@@ -26,32 +36,31 @@ function accUpdateCheckboxes() {
 }
 function accChange() {
     for (let i = 0; i < options.length; i++) {
-        if (document.getElementById(optionIds[i]).checked) {
-            options[i] = true;
+        if (document.getElementById(optionIds[i]).checked != defaults[i]) {
+            options[i] = !defaults[i];
             localStorage.setItem(optionIds[i], true);
         } else {
-            options[i] = false;
+            options[i] = defaults[i];
             localStorage.removeItem(optionIds[i]);
         }
     }
     accApply();
 }
 function accApply() {
-    const mainEle = document.querySelector("main:not(.accessory)");
     const root = document.querySelector(":root");
     if (options[0]) {
-        root.style.setProperty('--crt-filter', 'none');
-        root.style.setProperty('--crt-overlay', 'none');
-        root.style.setProperty('--flicker-anim', 'none');
-    } else {
         root.style.setProperty('--crt-filter', 'var(--d-crt-filter)');
         root.style.setProperty('--crt-overlay', 'var(--d-crt-overlay)');
         root.style.setProperty('--flicker-anim', 'var(--d-flicker-anim');
+    } else {
+        root.style.setProperty('--crt-filter', 'none');
+        root.style.setProperty('--crt-overlay', 'none');
+        root.style.setProperty('--flicker-anim', 'none');
     }
     if (options[1]) {
-        document.getElementById("weather").hidden = true;
-    } else {
         document.getElementById("weather").hidden = false;
+    } else {
+        document.getElementById("weather").hidden = true;
     }
     if (options[2]) {
         root.style.setProperty('--border', '#858');
@@ -88,13 +97,3 @@ function accLoaded() {
     accUpdateCheckboxes();
     document.getElementById("accessibility").hidden = false;
 }
-
-loadElement("accMenu.html", "accessibility");
-var options;
-var optionIds;
-accRecall();
-accApply();
-addEventListener("keydown", (event) => {
-    if (event.key == "Escape")
-        accMenuClose();
-});

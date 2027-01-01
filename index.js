@@ -115,10 +115,13 @@ async function pageNotFound() {
     </head>
     <body>
         <div id="accessibility" hidden><script defer src="/scripts/accessibility.js"></script></div>
-    <div id="weather"><div id="snow"></div><div id="snowfar"></div><div id="snowfarther"></div><div id="snowfarthest"></div></div>
+        <div id="weather">
+            <!-- <div id="rain"></div><div id="rainfar"></div><div id="rainfarther"></div><div id="rainfarthest"></div> -->
+            <div id="snow"></div><div id="snowfar"></div><div id="snowfarther"></div><div id="snowfarthest"></div>
+        </div>
         <main>
             <div style="height: 150px;"></div>
-            <div style="width: fit-content; margin: 0 auto;">
+            <div style="width: fit-content; margin: 0 auto; image-rendering: pixelated;">
                 <h2 class="danger num" style="position: absolute; translate: -150px 30px; rotate: -90deg; animation: shake 1s steps(1) infinite; animation-delay: 800ms;">ERROR</h2>
                 <h2 class="danger num" style="position: absolute; translate: 110px 80px; animation: bounce 1s steps(1) infinite; animation-delay: 600ms;">404</h2>
                 <h1 class="danger" style="position: absolute; translate: 100px -60px; animation: bounce 1s steps(1) infinite;">!?</h1>
