@@ -579,22 +579,22 @@ footer {
     #snow {
         opacity: 0.6;
         background-size: 580px;
-        animation: snow 30s linear infinite;
+        animation: snow 20s linear infinite;
     }
     #snowfar {
-        opacity: 0.5;
+        opacity: 0.45;
         background-size: 500px;
-        animation: snowslow 31s linear infinite;
+        animation: snowslow 21s linear infinite;
     }
     #snowfarther {
-        opacity: 0.4;
+        opacity: 0.35;
         background-size: 440px;
-        animation: snowslower 32s linear infinite;
+        animation: snowslower 22s linear infinite;
     }
     #snowfarthest {
-        opacity: 0.3;
+        opacity: 0.25;
         background-size: 400px;
-        animation: snowslowest 33s linear infinite;
+        animation: snowslowest 23s linear infinite;
     }
     #rain {
         opacity: 0.4;
@@ -604,50 +604,50 @@ footer {
     #rainfar {
         opacity: 0.35;
         background-size: 500px;
-        animation: rainslow 1s linear infinite;
+        animation: rainslow 1.1s linear infinite;
     }
     #rainfarther {
         opacity: 0.3;
         background-size: 440px;
-        animation: rainslower 1.2s linear infinite;
+        animation: rainslower 1.4s linear infinite;
     }
     #rainfarthest {
         opacity: 0.25;
         background-size: 400px;
-        animation: rainslowest 1.4s linear infinite;
+        animation: rainslowest 1.7s linear infinite;
     }
 }
 @keyframes snow {
     0% {background-position: 0 0;}
-    100% {background-position: calc(580px * 1) calc(580px * 3);}
+    100% {background-position: calc(580px * 4) calc(580px * 2);}
 }
 @keyframes snowslow {
-    0% {background-position: 0 0;}
-    100% {background-position: calc(500px * 2) calc(500px * 4);}
+    0% {background-position: 25% 0;}
+    100% {background-position: calc(500px * 3 + 25%) calc(500px * 2);}
 }
 @keyframes snowslower {
-    0% {background-position: 0 0;}
-    100% {background-position: calc(440px * -1) calc(440px * 3);}
+    0% {background-position: 50% 0;}
+    100% {background-position: calc(440px * 2 + 50%) calc(440px * 2);}
 }
 @keyframes snowslowest {
-    0% {background-position: 0 0;}
-    100% {background-position: calc(400px * -2) calc(400px * 4);}
+    0% {background-position: 75% 0;}
+    100% {background-position: calc(400px * 1 + 75%) calc(400px * 2);}
 }
 @keyframes rain {
     0% {background-position: 0 0;}
-    100% {background-position: 0 calc(580px * 4);}
+    100% {background-position: 580px calc(580px * 4);}
 }
 @keyframes rainslow {
     0% {background-position: 25% 0;}
-    100% {background-position: 25% calc(500px * 4);}
+    100% {background-position: calc(500px + 25%) calc(500px * 4);}
 }
 @keyframes rainslower {
     0% {background-position: 50% 0;}
-    100% {background-position: 50% calc(440px * 4);}
+    100% {background-position: calc(440px + 50%) calc(440px * 4);}
 }
 @keyframes rainslowest {
     0% {background-position: 75% 0;}
-    100% {background-position: 75% calc(400px * 4);}
+    100% {background-position: calc(400px + 75%) calc(400px * 4);}
 }
 @keyframes blink {
     0% {

@@ -113,7 +113,7 @@ async function updateWebsiteInfo() {
         let resJSON = await res.json();
         let date = new Date(resJSON.commit.committer.date);
         document.getElementById("versionnumber").innerHTML = "6." + date.getUTCFullYear().toString().substring(2, 4) + "." + (date.getUTCMonth() + 1) + "." + (date.getUTCDate());
-        document.getElementById("commithash").innerHTML = resJSON.sha.toUpperCase().substring(33, 40);
+        document.getElementById("commithash").innerHTML = resJSON.sha.toUpperCase().substring(0, 7);
     } catch (error) {
         console.error(error);
     }   

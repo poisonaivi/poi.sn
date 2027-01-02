@@ -13,6 +13,7 @@ function updateGreeting() {
 }
 function updateFunTitle() {
     const titles = [
+        // "<span style='color: #f00'>f</span><span style='color: #fa0'>i</span><span style='color: #ff0'>l</span><span style='color: #0b0'>l</span><span style='color: #66f'>e</span><span style='color: #a0f'>d</span> <span style='color: #ff0'>w</span><span style='color: #fff'>i</span><span style='color: #a0f'>t</span><span style='color: #555'>h</span> <span style='color: #89f'>p</span><span style='color: #f88'>r</span><span style='color: #fff'>i</span><span style='color: #f88'>d</span><span style='color: #89f'>e</span>",
         "open 24 hours",
         "a realm of purple",
         "a soapbox of sorts",
@@ -49,7 +50,6 @@ function updateFunTitle() {
         "inspiration is an act of love",
         "lonely webmasters near you",
         "lonely furries near you",
-        // "<span style='color: #f00'>f</span><span style='color: #fa0'>i</span><span style='color: #ff0'>l</span><span style='color: #0b0'>l</span><span style='color: #66f'>e</span><span style='color: #a0f'>d</span> <span style='color: #ff0'>w</span><span style='color: #fff'>i</span><span style='color: #a0f'>t</span><span style='color: #555'>h</span> <span style='color: #89f'>p</span><span style='color: #f88'>r</span><span style='color: #fff'>i</span><span style='color: #f88'>d</span><span style='color: #89f'>e</span>",
         "better than doomscrolling",
         "use code AIVI for 20% off",
         "don't forget to git commit",
@@ -93,6 +93,12 @@ function updateFunTitle() {
         "officer, that's not mine",
         "i've never seen this in my life!",
         "forgive my staring",
+        "0 days since last unclosed tag",
+        "featuring the most impeccable typesetting",
+        "spellcheck is fo rlosers",
+        "RIP anna's archive",
+        "i love you",
+        "it's snowing!!",
     ];
     document.getElementById("funTitle").innerHTML = "";
     // nextTitle(titles[Math.floor(Math.random() * titles.length)]);
